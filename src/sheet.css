@@ -1,0 +1,731 @@
+@import "./fonts.css";
+
+/* Everything is scoped to .htbah-sheet / .htbah-chat, the host page stays untouched. */
+.htbah-sheet,
+.htbah-chat {
+  --htbah-ink: #1f1c18;
+  --htbah-paper: #fffdf8;
+  --htbah-panel: #f6f1e7;
+  --htbah-field: #fffdf8;
+  --htbah-line: #e0d7c6;
+  --htbah-muted: #7a7062;
+  --htbah-gold: #f2a900;
+  --htbah-gold-soft: #fff1c9;
+  --htbah-red: #c8312b;
+  --htbah-red-soft: #fbe2df;
+  --htbah-band: #1f1c18;
+  --htbah-action: #e0532a;
+  --htbah-action-soft: #fde6dc;
+  --htbah-knowledge: #2d66d1;
+  --htbah-knowledge-soft: #e0e9fb;
+  --htbah-social: #198a5f;
+  --htbah-social-soft: #dcf2e8;
+  --htbah-head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --htbah-group: var(--htbah-ink);
+  --htbah-group-soft: var(--htbah-panel);
+  color: var(--htbah-ink);
+  font-family: "Jost", "Futura", "Century Gothic", sans-serif;
+}
+
+/* The host sets data-theme on <html>. */
+:root[data-theme="dark"] :is(.htbah-sheet, .htbah-chat) {
+  --htbah-ink: #f0ebe2;
+  --htbah-paper: #1e1c19;
+  --htbah-panel: #292621;
+  --htbah-field: #1e1c19;
+  --htbah-line: #423d35;
+  --htbah-muted: #aaa194;
+  --htbah-gold: #ffc23d;
+  --htbah-gold-soft: #4a3b14;
+  --htbah-red: #ff7b72;
+  --htbah-red-soft: #4b2522;
+  --htbah-band: #12100e;
+  --htbah-action: #ff7a52;
+  --htbah-action-soft: #4a2a1f;
+  --htbah-knowledge: #6f9cff;
+  --htbah-knowledge-soft: #1f2d4c;
+  --htbah-social: #4cc995;
+  --htbah-social-soft: #173a2c;
+}
+
+.htbah-group--action,
+.htbah-chat--action {
+  --htbah-group: var(--htbah-action);
+  --htbah-group-soft: var(--htbah-action-soft);
+}
+
+.htbah-group--knowledge,
+.htbah-chat--knowledge {
+  --htbah-group: var(--htbah-knowledge);
+  --htbah-group-soft: var(--htbah-knowledge-soft);
+}
+
+.htbah-group--social,
+.htbah-chat--social {
+  --htbah-group: var(--htbah-social);
+  --htbah-group-soft: var(--htbah-social-soft);
+}
+
+.htbah-sheet {
+  display: grid;
+  gap: 16px;
+  padding: 4px;
+  font-size: 15px;
+}
+
+.htbah-sheet *,
+.htbah-sheet *::before,
+.htbah-sheet *::after {
+  box-sizing: border-box;
+}
+
+.htbah-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 880px;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--htbah-paper);
+  box-shadow: 0 1px 12px rgb(0 0 0 / 16%);
+}
+
+/* Zero specificity, so every component rule below wins over the reset. */
+.htbah-sheet :where(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--htbah-ink);
+  font-family: inherit;
+  font-size: 15px;
+  -webkit-text-fill-color: var(--htbah-ink);
+}
+
+.htbah-sheet :where(input[type="text"]) {
+  border-bottom: 1.5px solid var(--htbah-line);
+}
+
+.htbah-sheet :where(input[type="text"]:focus) {
+  border-bottom-color: var(--htbah-group);
+}
+
+.htbah-sheet :where(input[type="number"]) {
+  font-family: var(--htbah-head);
+  font-weight: 600;
+  text-align: center;
+  appearance: textfield;
+}
+
+.htbah-sheet input[type="number"]::-webkit-inner-spin-button,
+.htbah-sheet input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.htbah-sheet :where(textarea) {
+  flex: 1;
+  min-height: 140px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--htbah-field);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.htbah-sheet :is(input, textarea, button):focus-visible {
+  outline: 2px solid var(--htbah-gold);
+  outline-offset: 1px;
+}
+
+.htbah-sheet :disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.htbah-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 16px 22px 18px;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 9%) 1.4px, transparent 1.6px) 0
+      0 / 10px 10px,
+    linear-gradient(115deg, var(--htbah-band) 55%, #3a2a10);
+  color: #fff;
+}
+
+.htbah-banner::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--htbah-action) 0 33.3%,
+    var(--htbah-knowledge) 33.3% 66.6%,
+    var(--htbah-social) 66.6%
+  );
+  content: "";
+}
+
+.htbah-brand {
+  flex-shrink: 0;
+  font-family: var(--htbah-head);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.htbah-brand b {
+  display: block;
+  color: var(--htbah-gold);
+  font-size: 44px;
+  letter-spacing: 0.02em;
+  text-shadow: 3px 3px 0 rgb(0 0 0 / 45%);
+}
+
+.htbah-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.htbah-name span {
+  color: rgb(255 255 255 / 60%);
+  font-family: var(--htbah-head);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.htbah-sheet .htbah-name input {
+  border-bottom: 1.5px solid rgb(255 255 255 / 30%);
+  color: #fff;
+  font-family: var(--htbah-head);
+  font-size: 34px;
+  font-weight: 600;
+  -webkit-text-fill-color: #fff;
+}
+
+.htbah-sheet .htbah-name input:focus {
+  border-bottom-color: var(--htbah-gold);
+}
+
+.htbah-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+  background: var(--htbah-panel);
+}
+
+.htbah-card__title,
+.htbah-field > span,
+.htbah-life__value > span:first-child {
+  color: var(--htbah-muted);
+  font-family: var(--htbah-head);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.htbah-card__title {
+  margin-bottom: 6px;
+  color: var(--htbah-ink);
+  font-size: 16px;
+}
+
+.htbah-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 14px;
+}
+
+.htbah-personal {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 18px;
+  align-content: center;
+}
+
+.htbah-field {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.htbah-life {
+  --htbah-life: var(--htbah-social);
+  gap: 8px;
+  justify-content: center;
+}
+
+.htbah-life--unconscious {
+  --htbah-life: var(--htbah-gold);
+}
+
+.htbah-life--dead {
+  --htbah-life: var(--htbah-red);
+  box-shadow: inset 0 0 0 2px var(--htbah-red);
+}
+
+.htbah-life__value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.htbah-life__value > span:first-child::before {
+  margin-right: 6px;
+  color: var(--htbah-red);
+  content: "♥";
+}
+
+.htbah-life__number {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--htbah-muted);
+  font-family: var(--htbah-head);
+  font-size: 16px;
+}
+
+.htbah-sheet .htbah-life__number input {
+  width: 74px;
+  height: 46px;
+  border: 2px solid var(--htbah-ink);
+  border-radius: 12px;
+  background: var(--htbah-field);
+  font-size: 30px;
+}
+
+.htbah-life__bar {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--htbah-line);
+}
+
+.htbah-life__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--htbah-life);
+  transition: width 0.2s;
+}
+
+.htbah-life__state {
+  margin: 0;
+  color: var(--htbah-muted);
+  font-size: 13px;
+}
+
+.htbah-life:not(.htbah-life--fine) .htbah-life__state {
+  color: var(--htbah-life);
+  font-family: var(--htbah-head);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.htbah-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.htbah-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid var(--htbah-group);
+  border-radius: 14px;
+  background: var(--htbah-paper);
+}
+
+.htbah-group__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 2px 12px;
+  padding: 10px 12px 10px 16px;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 14%) 1.2px, transparent 1.4px) 0
+      0 / 8px 8px,
+    var(--htbah-group-head, var(--htbah-group));
+  color: #fff;
+}
+
+/* The dark theme's light group colours are too pale behind white text. */
+:root[data-theme="dark"] .htbah-group__head {
+  --htbah-group-head: color-mix(in srgb, var(--htbah-group) 50%, #000);
+}
+
+.htbah-group__head h2 {
+  align-self: end;
+  margin: 0;
+  font-family: var(--htbah-head);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.htbah-talent {
+  display: grid;
+  grid-row: span 2;
+  place-content: center;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: 3px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  background: var(--htbah-paper);
+  box-shadow: 0 3px 0 rgb(0 0 0 / 22%);
+  color: var(--htbah-group);
+  cursor: pointer;
+  font-family: var(--htbah-head);
+  line-height: 1;
+  text-align: center;
+  transition: transform 0.12s;
+}
+
+.htbah-talent small {
+  color: var(--htbah-muted);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.htbah-talent b {
+  font-size: 30px;
+}
+
+.htbah-talent:enabled:hover {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.htbah-group__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-family: var(--htbah-head);
+  font-size: 13px;
+}
+
+.htbah-group__meta small {
+  color: rgb(255 255 255 / 78%);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.htbah-flashes {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.htbah-flashes small {
+  margin-right: 4px;
+}
+
+.htbah-flashes__none {
+  color: rgb(255 255 255 / 60%);
+}
+
+.htbah-flash {
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--htbah-gold);
+  color: var(--htbah-band);
+  cursor: pointer;
+}
+
+.htbah-flash--spent {
+  background: rgb(0 0 0 / 22%);
+  color: rgb(255 255 255 / 45%);
+}
+
+.htbah-flash:enabled:hover {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.htbah-bolt {
+  width: 15px;
+  height: 15px;
+}
+
+.htbah-skills__head,
+.htbah-skill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px 50px;
+  align-items: center;
+  gap: 6px;
+}
+
+.htbah-skills__head {
+  padding: 8px 12px 2px;
+  color: var(--htbah-muted);
+  font-family: var(--htbah-head);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.htbah-skills__head span + span {
+  text-align: center;
+}
+
+.htbah-skills {
+  display: grid;
+  margin: 0;
+  padding: 0 12px 12px;
+  list-style: none;
+}
+
+.htbah-skill {
+  min-height: 36px;
+}
+
+.htbah-skill:nth-child(even) {
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--htbah-group-soft), transparent 70%);
+}
+
+.htbah-sheet .htbah-points {
+  height: 26px;
+  border: 1.5px dashed var(--htbah-line);
+  border-radius: 7px;
+  color: var(--htbah-muted);
+  font-size: 15px;
+  -webkit-text-fill-color: var(--htbah-muted);
+}
+
+.htbah-skill--empty .htbah-points:not(:focus) {
+  opacity: 0.35;
+}
+
+.htbah-value {
+  height: 30px;
+  padding: 0;
+  border: 2px solid var(--htbah-group);
+  border-radius: 999px;
+  background: var(--htbah-field);
+  color: var(--htbah-group);
+  cursor: pointer;
+  font-family: var(--htbah-head);
+  font-size: 19px;
+  font-weight: 600;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+
+.htbah-value:disabled {
+  border-color: var(--htbah-line);
+  cursor: default;
+}
+
+.htbah-value:enabled:hover {
+  background: var(--htbah-group);
+  color: var(--htbah-paper);
+}
+
+.htbah-value--over {
+  border-style: dashed;
+  border-color: var(--htbah-red);
+  color: var(--htbah-red);
+}
+
+.htbah-halves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.htbah-note {
+  min-height: 200px;
+}
+
+.htbah-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 2px;
+  font-family: var(--htbah-head);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.htbah-footer p {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--htbah-panel);
+  color: var(--htbah-muted);
+}
+
+.htbah-footer b {
+  margin-left: 4px;
+  color: var(--htbah-ink);
+  font-size: 18px;
+}
+
+.htbah-footer .htbah-footer--over {
+  background: var(--htbah-red-soft);
+}
+
+.htbah-footer--over b {
+  color: var(--htbah-red);
+}
+
+.htbah-footer .htbah-chip {
+  margin-left: auto;
+}
+
+.htbah-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1.5px solid var(--htbah-line);
+  border-radius: 999px;
+  background: var(--htbah-field);
+  color: var(--htbah-ink);
+  cursor: pointer;
+  font-family: var(--htbah-head);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.htbah-chip .htbah-bolt {
+  color: var(--htbah-gold);
+}
+
+.htbah-chip:enabled:hover {
+  border-color: var(--htbah-gold);
+}
+
+.htbah-chip--primary {
+  border-color: var(--htbah-gold);
+  background: var(--htbah-gold);
+  color: #1f1c18;
+}
+
+.htbah-chat {
+  padding: 8px 12px;
+  border-left: 5px solid var(--htbah-group);
+  border-radius: 10px;
+  background: var(--htbah-panel);
+  font-size: 15px;
+}
+
+.htbah-chat p {
+  margin: 0;
+}
+
+.htbah-chat__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--htbah-head);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.htbah-chat__flash {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px 1px 4px;
+  border-radius: 999px;
+  background: var(--htbah-gold);
+  color: #1f1c18;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.htbah-chat__result {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 2px;
+  color: var(--htbah-muted);
+  font-family: var(--htbah-head);
+  font-size: 16px;
+}
+
+.htbah-chat__result strong {
+  color: var(--htbah-ink);
+  font-size: 30px;
+}
+
+.htbah-chat .htbah-outcome {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: var(--htbah-head);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.htbah-outcome--success {
+  background: var(--htbah-social);
+  color: var(--htbah-paper);
+}
+
+.htbah-outcome--criticalSuccess {
+  background: linear-gradient(90deg, var(--htbah-gold), var(--htbah-social));
+  color: #1f1c18;
+}
+
+.htbah-outcome--failure {
+  background: var(--htbah-red-soft);
+  color: var(--htbah-red);
+}
+
+.htbah-outcome--criticalFailure {
+  background: var(--htbah-red);
+  color: var(--htbah-paper);
+}
+
+/* The chat is narrow: the label may wrap, so the chip grows instead of a fixed height. */
+.htbah-chat__reroll {
+  height: auto;
+  min-height: 32px;
+  margin-top: 6px;
+  padding-block: 4px;
+  text-align: left;
+}

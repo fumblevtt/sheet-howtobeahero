@@ -1,0 +1,23 @@
+# Notices
+
+The MIT license in `LICENSE` covers this module's source code only. It does not cover the How to be
+a Hero name or rules, nor the third-party material below.
+
+## How to be a Hero
+
+How to be a Hero © the How to be a Hero team, https://howtobeahero.de. Its rules are published under
+CC BY-NC-SA 4.0.
+
+This is an unofficial, noncommercial fan creation. It is not published, approved or endorsed by the
+How to be a Hero team. It records the values the rules define (skills, talents, Geistesblitzpunkte,
+life points and so on); it does not reproduce the rules' text, art or logo, nor the layout of the
+official character sheet. Do not sell it or use it in commercial products.
+
+## Fonts
+
+- **Jost** (400 and 500), Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost).
+  Licensed under the SIL Open Font License, Version 1.1; see [`src/fonts/Jost-OFL.txt`](src/fonts/Jost-OFL.txt).
+- **Barlow Condensed** (600), Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow).
+  Licensed under the SIL Open Font License, Version 1.1; see [`src/fonts/BarlowCondensed-OFL.txt`](src/fonts/BarlowCondensed-OFL.txt).
+
+The font licenses cover the font files only; the MIT license does not apply to them.

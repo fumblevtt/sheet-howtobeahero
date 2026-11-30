@@ -1,0 +1,22 @@
+{
+  "id": "how-to-be-a-hero",
+  "title": "How to be a Hero",
+  "version": "1.0.0",
+  "description": "An unofficial fan-made How to be a Hero character sheet. Not affiliated with the How to be a Hero team.",
+  "authors": ["sheet-howtobeahero contributors"],
+  "esmodule": "dist/index.js",
+  "styles": ["dist/index.css"],
+  "license": "MIT",
+  "languages": [
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
+}
