@@ -1,38 +1,76 @@
-# sheet-howtobeahero
+# How to be a Hero sheet for FumbleVTT
 
-An unofficial, fan-made [How to be a Hero](https://howtobeahero.de) character sheet module for
-[fumblevtt](https://github.com/johannes-z/excali-vtt). Not affiliated with the How to be a Hero team.
-See `NOTICE.md`.
+A [How to be a Hero](https://howtobeahero.de) character sheet for
+[FumbleVTT](https://github.com/fumblevtt/fumble), the self-hosted virtual tabletop. It works
+out talents and skill values for you and rolls skills from the sheet into the room's chat, with
+critical results and Geistesblitze.
 
-## Develop
+> [!NOTE]
+> This is an unofficial, noncommercial fan creation. It is not published, approved or endorsed by
+> the How to be a Hero team. See [Legal](#legal).
+
+## Features
+
+- Character details, the three skill groups (Handeln, Wissen, Soziales), inventory, life points and
+  notes.
+- Talents (Begabung) and skill values are calculated from the points you spend. The sheet counts
+  down the 400 points of a new character.
+- Roll 1d100 against any value. The chat marks critical successes and critical failures.
+- Geistesblitzpunkte per group, with a reroll offered in the chat after a failure.
+- German and English.
+
+## Installation
+
+1. In your FumbleVTT room, open **Room management → Modules** (gamemasters and assistants).
+2. Paste the link to this repository: `https://github.com/fumblevtt/sheet-howtobeahero`
+3. Turn the module on. Players can now create How to be a Hero characters.
+
+To update, click _Update_ next to the module. Characters are kept when you remove the module and
+open again once you reinstall it.
+
+## Using the sheet
+
+- **Skills:** enter a skill's name and the points you spend on it. Its value is the points plus the
+  group's talent (Begabung): a tenth of all points in the group. The footer counts down the 400
+  points of a new character; a value above 100 is drawn dashed in red.
+- **Rolling:** click a value to roll 1d100 against it. The first tenth of the value is a critical
+  success, the last tenth of the rest a critical failure; 1 and 100 always are. The talent medal
+  rolls the talent itself, for unlearned actions.
+- **Geistesblitzpunkte:** each group has a tenth of its talent as Geistesblitzpunkte (the bolts).
+  After a plain failure, the chat message offers a Geistesblitz to whoever rolled: it spends a bolt
+  of that group and rolls again, once. Click a bolt to spend or return it by hand; _Neues Abenteuer_
+  refreshes them all.
+- **Life points** start at 100. Below 10 the hero is unconscious, at 0 dead.
+
+## Legal
+
+How to be a Hero © the How to be a Hero team, <https://howtobeahero.de>. Its rules are published
+under CC BY-NC-SA 4.0. This module records the values the rules define. It does not reproduce the
+rules' text, art or logo, nor the layout of the official character sheet. Do not sell it or use it
+in commercial products.
+
+The MIT license covers this module's source code only. It does not cover the How to be a Hero name
+or rules, nor the bundled fonts. [NOTICE.md](NOTICE.md) lists them with their licenses.
+
+## Development
+
+Requires [Bun](https://bun.sh) and a local checkout of FumbleVTT for the SDK.
 
 ```sh
 bun install
-# link the SDK from a local fumblevtt checkout:
 (cd ../fumblevtt/packages/sdk && bun link)
 bun link @fumblevtt/sdk
 bun run dev        # rebuilds dist/ on save
 ```
 
-In a fumblevtt room (development mode, administrators), link this folder with the local folder
-link instead of a GitHub link. Changes show up on reload.
+When FumbleVTT runs in development mode, administrators can link this folder in **Room management →
+Modules** instead of a GitHub link. Changes show up on reload.
 
-`bun run build`, `bun run typecheck` and `bun test` check everything.
+`bun run build`, `bun run typecheck` and `bun test` check everything. The built files in `dist/`
+are committed, because FumbleVTT installs the module straight from GitHub: run `bun run build` and
+commit `dist/` before releasing. See the [module SDK](https://github.com/fumblevtt/fumble/blob/main/packages/sdk/README.md)
+for how modules work.
 
-## Install in fumblevtt
+## License
 
-Paste this repository's GitHub link into the room's Modules tab. The built files in `dist/` are
-committed, so run `bun run build` and commit `dist/` before releasing.
-
-## Using the sheet
-
-- Enter a skill's name and the points you spend on it. Its value is the points plus the group's
-  talent (Begabung): a tenth of all points in the group. The footer counts down the 400 points of a
-  new character; a value above 100 is drawn dashed in red.
-- Click a value to roll 1d100 against it. The first tenth of the value is a critical success, the
-  last tenth of the rest a critical failure; 1 and 100 always are. The talent medal rolls the talent
-  itself, for unlearned actions.
-- Each group has a tenth of its talent as Geistesblitzpunkte (the bolts). After a plain failure its
-  chat message offers a Geistesblitz to whoever rolled: it spends a bolt of that group and rolls again, once. Click a bolt to
-  spend or return it by hand; _Neues Abenteuer_ refreshes them all.
-- Life points start at 100; below 10 the hero is unconscious, at 0 dead.
+[MIT](LICENSE), for the source code. See [Legal](#legal).
