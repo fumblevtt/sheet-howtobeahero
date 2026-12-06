@@ -9,6 +9,11 @@ critical results and Geistesblitze.
 > This is an unofficial, noncommercial fan creation. It is not published, approved or endorsed by
 > the How to be a Hero team. See [Legal](#legal).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.webp">
+  <img src="docs/preview-light.webp" alt="The How to be a Hero character sheet in FumbleVTT">
+</picture>
+
 ## Features
 
 - Character details, the three skill groups (Handeln, Wissen, Soziales), inventory, life points and
@@ -58,7 +63,7 @@ Requires [Bun](https://bun.sh) and a local checkout of FumbleVTT for the SDK.
 
 ```sh
 bun install
-(cd ../fumblevtt/packages/sdk && bun link)
+(cd ../fumble/packages/sdk && bun link)
 bun link @fumblevtt/sdk
 bun run dev        # rebuilds dist/ on save
 ```
