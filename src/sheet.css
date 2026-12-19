@@ -1,4 +1,4 @@
-@import "./fonts.css";
+@import './fonts.css';
 
 /* Everything is scoped to .htbah-sheet / .htbah-chat, the host page stays untouched. */
 .htbah-sheet,
@@ -24,11 +24,11 @@
   --htbah-group: var(--htbah-ink);
   --htbah-group-soft: var(--htbah-panel);
   color: var(--htbah-ink);
-  font-family: "Jost", "Futura", "Century Gothic", sans-serif;
+  font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif;
 }
 
 /* The host sets data-theme on <html>. */
-:root[data-theme="dark"] :is(.htbah-sheet, .htbah-chat) {
+:root[data-theme='dark'] :is(.htbah-sheet, .htbah-chat) {
   --htbah-ink: #f0ebe2;
   --htbah-paper: #1e1c19;
   --htbah-panel: #292621;
@@ -107,23 +107,23 @@
   -webkit-text-fill-color: var(--htbah-ink);
 }
 
-.htbah-sheet :where(input[type="text"]) {
+.htbah-sheet :where(input[type='text']) {
   border-bottom: 1.5px solid var(--htbah-line);
 }
 
-.htbah-sheet :where(input[type="text"]:focus) {
+.htbah-sheet :where(input[type='text']:focus) {
   border-bottom-color: var(--htbah-group);
 }
 
-.htbah-sheet :where(input[type="number"]) {
+.htbah-sheet :where(input[type='number']) {
   font-family: var(--htbah-head);
   font-weight: 600;
   text-align: center;
   appearance: textfield;
 }
 
-.htbah-sheet input[type="number"]::-webkit-inner-spin-button,
-.htbah-sheet input[type="number"]::-webkit-outer-spin-button {
+.htbah-sheet input[type='number']::-webkit-inner-spin-button,
+.htbah-sheet input[type='number']::-webkit-outer-spin-button {
   margin: 0;
   appearance: none;
 }
@@ -157,8 +157,7 @@
   overflow: hidden;
   border-radius: 14px;
   background:
-    radial-gradient(circle, rgb(255 255 255 / 9%) 1.4px, transparent 1.6px) 0
-      0 / 10px 10px,
+    radial-gradient(circle, rgb(255 255 255 / 9%) 1.4px, transparent 1.6px) 0 0 / 10px 10px,
     linear-gradient(115deg, var(--htbah-band) 55%, #3a2a10);
   color: #fff;
 }
@@ -173,7 +172,7 @@
     var(--htbah-knowledge) 33.3% 66.6%,
     var(--htbah-social) 66.6%
   );
-  content: "";
+  content: '';
 }
 
 .htbah-brand {
@@ -292,7 +291,7 @@
 .htbah-life__value > span:first-child::before {
   margin-right: 6px;
   color: var(--htbah-red);
-  content: "♥";
+  content: '♥';
 }
 
 .htbah-life__number {
@@ -366,14 +365,13 @@
   gap: 2px 12px;
   padding: 10px 12px 10px 16px;
   background:
-    radial-gradient(circle, rgb(255 255 255 / 14%) 1.2px, transparent 1.4px) 0
-      0 / 8px 8px,
+    radial-gradient(circle, rgb(255 255 255 / 14%) 1.2px, transparent 1.4px) 0 0 / 8px 8px,
     var(--htbah-group-head, var(--htbah-group));
   color: #fff;
 }
 
 /* The dark theme's light group colours are too pale behind white text. */
-:root[data-theme="dark"] .htbah-group__head {
+:root[data-theme='dark'] .htbah-group__head {
   --htbah-group-head: color-mix(in srgb, var(--htbah-group) 50%, #000);
 }
 

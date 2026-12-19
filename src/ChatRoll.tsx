@@ -1,34 +1,23 @@
-import { useState } from "react";
-import { type ChatRollProps, useLocalize } from "@fumblevtt/sdk";
-import { Type } from "@sinclair/typebox";
-import { Value } from "@sinclair/typebox/value";
+import { useState } from 'react';
+import { type ChatRollProps, useLocalize } from '@fumblevtt/sdk';
+import { Type } from '@sinclair/typebox';
+import { Value } from '@sinclair/typebox/value';
 
-import {
-  canFlash,
-  flashesLeft,
-  GROUPS,
-  rollOutcome,
-  spendFlash,
-  type TestRollData,
-} from "./rules";
-import type { HeroSheetData } from "./schema";
-import { BoltIcon } from "./sheet/fields";
+import { canFlash, flashesLeft, GROUPS, rollOutcome, spendFlash, type TestRollData } from './rules';
+import type { HeroSheetData } from './schema';
+import { BoltIcon } from './sheet/fields';
 
 /** `Roll.data` is opaque JSON; only rolls made by this sheet have it. */
 const TestData = Type.Object({
-  kind: Type.Literal("test"),
+  kind: Type.Literal('test'),
   target: Type.Integer(),
   group: Type.Union(GROUPS.map((group) => Type.Literal(group))),
   flash: Type.Boolean(),
 });
 
-const d100 = (total: number) => String(total).padStart(2, "0");
+const d100 = (total: number) => String(total).padStart(2, '0');
 
-export function HeroChatRoll({
-  roll,
-  children,
-  sheet,
-}: ChatRollProps<HeroSheetData>) {
+export function HeroChatRoll({ roll, children, sheet }: ChatRollProps<HeroSheetData>) {
   const t = useLocalize();
   /** Until the re-roll arrives, so a second click spends nothing. */
   const [flashing, setFlashing] = useState(false);
@@ -52,17 +41,15 @@ export function HeroChatRoll({
         {data.flash && (
           <span className="htbah-chat__flash">
             <BoltIcon />
-            {t("flash.name")}
+            {t('flash.name')}
           </span>
         )}
       </p>
       <p className="htbah-chat__result">
         <strong>{d100(roll.total)}</strong>
-        <span>{t("chat.versus", { target: data.target })}</span>
+        <span>{t('chat.versus', { target: data.target })}</span>
       </p>
-      <p className={`htbah-outcome htbah-outcome--${outcome}`}>
-        {t(`outcome.${outcome}`)}
-      </p>
+      <p className={`htbah-outcome htbah-outcome--${outcome}`}>{t(`outcome.${outcome}`)}</p>
       {sheet && canFlash(outcome, data.flash) && left > 0 && (
         <button
           type="button"
@@ -73,14 +60,14 @@ export function HeroChatRoll({
             sheet.onChange((current) => spendFlash(current, data.group));
             const rollData: TestRollData = { ...data, flash: true };
             void sheet.roll({
-              formula: "1d100",
+              formula: '1d100',
               label: roll.label,
               data: rollData,
             });
           }}
         >
           <BoltIcon />
-          {t("flash.use", { left })}
+          {t('flash.use', { left })}
         </button>
       )}
     </div>

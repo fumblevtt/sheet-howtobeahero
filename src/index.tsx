@@ -1,9 +1,9 @@
-import "./sheet.css";
-import { defineSheetModule } from "@fumblevtt/sdk";
+import './sheet.css';
+import { defineSheetModule } from '@fumblevtt/sdk';
 
-import { HeroChatRoll } from "./ChatRoll";
-import { createData, getName, parse } from "./schema";
-import { HeroSheet } from "./sheet/Sheet";
+import { HeroChatRoll } from './ChatRoll';
+import { createData, getName, parse } from './schema';
+import { HeroSheet } from './sheet/Sheet';
 
 export default defineSheetModule({
   parse,

@@ -1,11 +1,11 @@
-import type { SheetProps } from "@fumblevtt/sdk";
+import type { SheetProps } from '@fumblevtt/sdk';
 
-import type { Test } from "../rules";
-import type { HeroSheetData } from "../schema";
+import type { Test } from '../rules';
+import type { HeroSheetData } from '../schema';
 
 export type SectionProps = {
   data: HeroSheetData;
-  onChange: SheetProps<HeroSheetData>["onChange"];
+  onChange: SheetProps<HeroSheetData>['onChange'];
   readOnly: boolean;
 };
 
@@ -19,13 +19,7 @@ type InputProps<T> = {
   className?: string;
 };
 
-export function TextInput({
-  value,
-  onChange,
-  disabled,
-  label,
-  className,
-}: InputProps<string>) {
+export function TextInput({ value, onChange, disabled, label, className }: InputProps<string>) {
   return (
     <input
       type="text"
@@ -38,12 +32,7 @@ export function TextInput({
   );
 }
 
-export function TextArea({
-  value,
-  onChange,
-  disabled,
-  label,
-}: InputProps<string>) {
+export function TextArea({ value, onChange, disabled, label }: InputProps<string>) {
   return (
     <textarea
       value={value}
@@ -74,9 +63,7 @@ export function NumberInput({
       aria-label={label}
       onChange={(event) => {
         const parsed = Math.trunc(Number(event.currentTarget.value));
-        onChange(
-          Number.isFinite(parsed) ? Math.min(max, Math.max(0, parsed)) : 0,
-        );
+        onChange(Number.isFinite(parsed) ? Math.min(max, Math.max(0, parsed)) : 0);
       }}
     />
   );
@@ -90,7 +77,10 @@ export function BoltIcon() {
       aria-hidden="true"
       focusable="false"
     >
-      <path fill="currentColor" d="M13.5 1.5 3.5 13.5h7l-1.5 9 10.5-12.5h-7z" />
+      <path
+        fill="currentColor"
+        d="M13.5 1.5 3.5 13.5h7l-1.5 9 10.5-12.5h-7z"
+      />
     </svg>
   );
 }

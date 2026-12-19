@@ -1,7 +1,7 @@
-import { Type, type Static, type TSchema } from "@sinclair/typebox";
-import { Value } from "@sinclair/typebox/value";
+import { Type, type Static, type TSchema } from '@sinclair/typebox';
+import { Value } from '@sinclair/typebox/value';
 
-const text = () => Type.String({ default: "" });
+const text = () => Type.String({ default: '' });
 /** Fixed-length rows, as printed on the sheet. */
 const rows = <T extends TSchema>(item: T, length: number) =>
   Type.Array(item, {
@@ -42,12 +42,11 @@ export const HeroSchema = Type.Object({
 });
 
 export type HeroSheetData = Static<typeof HeroSchema>;
-export type GroupKey = keyof HeroSheetData["groups"];
+export type GroupKey = keyof HeroSheetData['groups'];
 export type Group = Static<typeof GroupSchema>;
 export type Skill = Static<typeof SkillSchema>;
 
-export const parse = (raw: unknown): HeroSheetData =>
-  Value.Cast(HeroSchema, raw ?? {});
+export const parse = (raw: unknown): HeroSheetData => Value.Cast(HeroSchema, raw ?? {});
 
 export function createData(name: string): HeroSheetData {
   return { ...parse({}), name };
