@@ -1,5 +1,6 @@
-import { Type, type Static, type TSchema } from '@sinclair/typebox';
-import { Value } from '@sinclair/typebox/value';
+import type { Static, TSchema } from '@sinclair/typebox';
+import * as Type from '@sinclair/typebox';
+import * as Value from '@sinclair/typebox/value';
 
 const text = () => Type.String({ default: '' });
 /** Fixed-length rows, as printed on the sheet. */

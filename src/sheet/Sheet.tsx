@@ -1,4 +1,4 @@
-import { type SheetProps, useLocalize } from '@fumblevtt/sdk';
+import { NumberInput, type SheetProps, TextArea, TextInput, useLocalize } from '@fumblevtt/sdk';
 
 import {
   GROUPS,
@@ -11,7 +11,7 @@ import {
   type TestRollData,
 } from '../rules';
 import type { HeroSheetData } from '../schema';
-import { BoltIcon, NumberInput, TextArea, TextInput } from './fields';
+import { BoltIcon } from './BoltIcon';
 import { SkillGroup } from './SkillGroup';
 
 const PERSONAL = [

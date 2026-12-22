@@ -1,10 +1,10 @@
-import { useLocalize } from '@fumblevtt/sdk';
+import { NumberInput, patchAt, type SectionProps, TextInput, useLocalize } from '@fumblevtt/sdk';
 
-import { flashPoints, groupPoints, MAX_SKILL, skillValue, talent } from '../rules';
-import type { Group, GroupKey } from '../schema';
-import { BoltIcon, NumberInput, TextInput, type SectionProps, type StartTest } from './fields';
+import { flashPoints, groupPoints, MAX_SKILL, skillValue, talent, type Test } from '../rules';
+import type { Group, GroupKey, HeroSheetData } from '../schema';
+import { BoltIcon } from './BoltIcon';
 
-type Props = SectionProps & { group: GroupKey; startTest: StartTest };
+type Props = SectionProps<HeroSheetData> & { group: GroupKey; startTest: (test: Test) => void };
 
 export function SkillGroup({ group: key, data, onChange, readOnly, startTest }: Props) {
   const t = useLocalize();
@@ -20,10 +20,7 @@ export function SkillGroup({ group: key, data, onChange, readOnly, startTest }: 
       groups: { ...sheet.groups, [key]: update(sheet.groups[key]) },
     }));
   const setSkill = (index: number, patch: Partial<Group['skills'][number]>) =>
-    setGroup((current) => ({
-      ...current,
-      skills: current.skills.map((skill, at) => (at === index ? { ...skill, ...patch } : skill)),
-    }));
+    setGroup((current) => ({ ...current, skills: patchAt(current.skills, index, patch) }));
 
   return (
     <section

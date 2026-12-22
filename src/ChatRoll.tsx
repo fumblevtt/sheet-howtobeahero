@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { type ChatRollProps, useLocalize } from '@fumblevtt/sdk';
-import { Type } from '@sinclair/typebox';
-import { Value } from '@sinclair/typebox/value';
+import * as Type from '@sinclair/typebox';
+import * as Value from '@sinclair/typebox/value';
 
 import { canFlash, flashesLeft, GROUPS, rollOutcome, spendFlash, type TestRollData } from './rules';
 import type { HeroSheetData } from './schema';
-import { BoltIcon } from './sheet/fields';
+import { BoltIcon } from './sheet/BoltIcon';
 
 /** `Roll.data` is opaque JSON; only rolls made by this sheet have it. */
 const TestData = Type.Object({
